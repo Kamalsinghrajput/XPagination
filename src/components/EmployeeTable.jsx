@@ -65,9 +65,39 @@ export default function EmployeeTable() {
         </table>
       </div>
       <div style={{display: 'flex', justifyContent: 'center', alignItems: 'center', marginTop: '2em', gap: '1em'}}>
-        <button onClick={handlePrev} disabled={page === 1} style={{padding: '0.5em 1.5em', background: '#00916E', color: 'white', border: 'none', borderRadius: '6px', cursor: page === 1 ? 'not-allowed' : 'pointer', opacity: page === 1 ? 0.6 : 1}}>Previous</button>
+        <button
+          data-testid="prev-btn"
+          onClick={handlePrev}
+          disabled={page <= 1}
+          style={{
+            padding: '0.5em 1.5em',
+            background: '#00916E',
+            color: 'white',
+            border: 'none',
+            borderRadius: '6px',
+            cursor: page <= 1 ? 'not-allowed' : 'pointer',
+            opacity: page <= 1 ? 0.6 : 1
+          }}
+        >
+          Previous
+        </button>
         <span style={{fontWeight: 'bold', fontSize: '1.2em'}}>{page}</span>
-        <button onClick={handleNext} disabled={page === totalPages} style={{padding: '0.5em 1.5em', background: '#00916E', color: 'white', border: 'none', borderRadius: '6px', cursor: page === totalPages ? 'not-allowed' : 'pointer', opacity: page === totalPages ? 0.6 : 1}}>Next</button>
+        <button
+          data-testid="next-btn"
+          onClick={handleNext}
+          disabled={page >= totalPages}
+          style={{
+            padding: '0.5em 1.5em',
+            background: '#00916E',
+            color: 'white',
+            border: 'none',
+            borderRadius: '6px',
+            cursor: page >= totalPages ? 'not-allowed' : 'pointer',
+            opacity: page >= totalPages ? 0.6 : 1
+          }}
+        >
+          Next
+        </button>
       </div>
     </div>
   );
